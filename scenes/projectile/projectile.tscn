@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://2b42eydfvrtl"]
+
+[ext_resource type="Texture2D" uid="uid://d174kbdk38gpc" path="res://sprites/effects/effects_16x16_x2.png" id="1_c8fcr"]
+[ext_resource type="Script" uid="uid://7aj31ccvg6e8" path="res://scenes/projectile/projectile.gd" id="1_q3m7n"]
+[ext_resource type="Texture2D" uid="uid://bshq54hahsvsx" path="res://sprites/2d_light.webp" id="3_lw0th"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3m7n"]
+atlas = ExtResource("1_c8fcr")
+region = Rect2(64, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_softn"]
+atlas = ExtResource("1_c8fcr")
+region = Rect2(96, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6q2a6"]
+atlas = ExtResource("1_c8fcr")
+region = Rect2(128, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_byeak"]
+atlas = ExtResource("1_c8fcr")
+region = Rect2(160, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxwu6"]
+atlas = ExtResource("1_c8fcr")
+region = Rect2(192, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w7nm8"]
+atlas = ExtResource("1_c8fcr")
+region = Rect2(224, 192, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ce72v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q3m7n")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_softn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6q2a6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_byeak")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxwu6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w7nm8")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ce72v"]
+radius = 6.0827627
+
+[node name="Projectile" type="CharacterBody2D" unique_id=91182887]
+script = ExtResource("1_q3m7n")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1071260317]
+scale = Vector2(0.43, 0.43)
+sprite_frames = SubResource("SpriteFrames_ce72v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=424752416]
+shape = SubResource("CircleShape2D_ce72v")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=274959307]
+scale = Vector2(0.21093751, 0.19383447)
+color = Color(0.40392157, 1, 0.57254905, 1)
+energy = 0.42
+texture = ExtResource("3_lw0th")
