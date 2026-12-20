@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://c0g3nqhejl52q"]
+
+[ext_resource type="Texture2D" uid="uid://d174kbdk38gpc" path="res://sprites/effects/effects_16x16_x2.png" id="1_frr1d"]
+[ext_resource type="Texture2D" uid="uid://b6sbl7s7grky7" path="res://sprites/weapons/01_blaster_pistol.png" id="2_g48uv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j867o"]
+atlas = ExtResource("1_frr1d")
+region = Rect2(0, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cuebq"]
+atlas = ExtResource("1_frr1d")
+region = Rect2(32, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvbg8"]
+atlas = ExtResource("1_frr1d")
+region = Rect2(64, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jgab"]
+atlas = ExtResource("1_frr1d")
+region = Rect2(96, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjn5r"]
+atlas = ExtResource("1_frr1d")
+region = Rect2(128, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxrrx"]
+atlas = ExtResource("1_frr1d")
+region = Rect2(160, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xf1ko"]
+atlas = ExtResource("1_frr1d")
+region = Rect2(192, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mb6ii"]
+atlas = ExtResource("1_frr1d")
+region = Rect2(224, 160, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kqtwu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j867o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cuebq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvbg8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jgab")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tjn5r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxrrx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xf1ko")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mb6ii")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 1,
+"name": &"default",
+"speed": 28.0
+}]
+
+[node name="LaserPistol" type="Node2D" unique_id=1461957320]
+texture_filter = 1
+
+[node name="Blast" type="AnimatedSprite2D" parent="." unique_id=324365086]
+position = Vector2(16, -3)
+scale = Vector2(0.671875, 0.5703125)
+sprite_frames = SubResource("SpriteFrames_kqtwu")
+frame_progress = 0.5452882
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1650596214]
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("2_g48uv")

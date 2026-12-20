@@ -5,8 +5,7 @@
 [ext_resource type="Script" uid="uid://dt3tkijbmyqqa" path="res://scripts/health_component.gd" id="3_0vjlc"]
 [ext_resource type="Texture2D" uid="uid://xno5nfchi0c7" path="res://sprites/weapons/05_energy_sword.png" id="3_1y732"]
 [ext_resource type="AudioStream" uid="uid://dswemh7wnj6ed" path="res://sounds/effects/sword.mp3" id="3_erpy8"]
-
-[sub_resource type="GDScript" id="GDScript_bnvp8"]
+[ext_resource type="Texture2D" uid="uid://bshq54hahsvsx" path="res://sprites/2d_light.webp" id="4_kqtwu"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bnvp8"]
 radius = 5.0
@@ -145,7 +144,6 @@ texture_filter = 1
 script = ExtResource("1_tum32")
 
 [node name="Pivot" type="Node2D" parent="." unique_id=934615098]
-script = SubResource("GDScript_bnvp8")
 
 [node name="Swing" type="Node2D" parent="Pivot" unique_id=886109586]
 
@@ -164,6 +162,13 @@ shape = SubResource("CapsuleShape2D_bnvp8")
 [node name="SwingSound" type="AudioStreamPlayer2D" parent="Pivot/Swing/Sword" unique_id=1378923645]
 stream = ExtResource("3_erpy8")
 volume_db = 10.0
+
+[node name="PointLight2D" type="PointLight2D" parent="Pivot/Swing/Sword" unique_id=1085307569]
+position = Vector2(9, 0)
+scale = Vector2(0.2421875, 0.234375)
+color = Color(0.007843138, 0.7490196, 0.8117647, 1)
+energy = 0.55
+texture = ExtResource("4_kqtwu")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2063649387]
 position = Vector2(-1, -3)
