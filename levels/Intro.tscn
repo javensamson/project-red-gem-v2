@@ -78,6 +78,6 @@ uppercase = true
 
 [node name="BG Music" type="AudioStreamPlayer2D" parent="." unique_id=1947157609]
 stream = ExtResource("5_i8if8")
-volume_db = 1.491
+volume_db = -9.854
 autoplay = true
 parameters/looping = true
