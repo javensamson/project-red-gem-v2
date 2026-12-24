@@ -12,15 +12,16 @@ extends CharacterBody2D
 @onready var swing: Node2D = $Pivot/Swing
 @onready var sword: Sprite2D = $Pivot/Swing/Sword
 @onready var attack_area: Area2D = $Pivot/Swing/Sword/AttackArea
+@onready var weapon: Node2D = $weapon
+var aiming : bool = false
 
 var attacking = false
 var last_direction: String = "down"
 
-#var enemies_in_range: Array[Node2D] = []
-
 func _ready():
 	attack_area.monitoring = false
 	sword.visible = false
+	weapon.visible = false
 	health.died.connect(_on_died)
 	health.health_changed.connect(_on_health_changed)
 	health_bar.max_value = health.max_health
@@ -30,11 +31,18 @@ func _on_health_changed(current_health: int, max_health: int) -> void:
 	health_bar.max_value = max_health
 	health_bar.value = current_health
 
-func _input(event):
-	if not attacking and Input.is_action_just_pressed("attack"):
+func _input(_event):
+	if not attacking and not aiming and Input.is_action_just_pressed("attack"):
 		attack()
+	if Input.is_action_pressed("aim"):
+		weapon.visible = true
+		aiming = true
+	elif Input.is_action_just_released("aim"):
+		weapon.visible = false
+		aiming = false
 	
 func _physics_process(delta: float) -> void:
+	weapon.look_at(get_global_mouse_position())
 	var direction = Input.get_vector(
 		"left",
 		"right",
@@ -70,7 +78,6 @@ func _physics_process(delta: float) -> void:
 func _on_died():
 	#Global.reset_points()
 	get_tree().reload_current_scene()
-
 
 func _on_attack_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"):

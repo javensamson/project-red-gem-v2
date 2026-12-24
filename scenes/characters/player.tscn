@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://xno5nfchi0c7" path="res://sprites/weapons/05_energy_sword.png" id="3_1y732"]
 [ext_resource type="AudioStream" uid="uid://dswemh7wnj6ed" path="res://sounds/effects/sword.mp3" id="3_erpy8"]
 [ext_resource type="Texture2D" uid="uid://bshq54hahsvsx" path="res://sprites/2d_light.webp" id="4_kqtwu"]
+[ext_resource type="PackedScene" uid="uid://c0g3nqhejl52q" path="res://scenes/weapons/laser_pistol.tscn" id="5_6eyoc"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bnvp8"]
 radius = 5.0
@@ -192,6 +193,17 @@ theme_override_styles/background = SubResource("StyleBoxFlat_0vjlc")
 theme_override_styles/fill = SubResource("StyleBoxFlat_bnvp8")
 value = 18.32
 show_percentage = false
+
+[node name="weapon" type="Node2D" parent="." unique_id=65098826]
+
+[node name="LaserPistol" parent="weapon" unique_id=1461957320 instance=ExtResource("5_6eyoc")]
+position = Vector2(27, 0)
+
+[node name="Line2D" type="Line2D" parent="weapon/LaserPistol" unique_id=2086709405]
+position = Vector2(-1, 43)
+points = PackedVector2Array(8, -43, 164, -43)
+width = 1.0
+default_color = Color(0.29803923, 1, 0.41960785, 1)
 
 [connection signal="body_entered" from="Pivot/Swing/Sword/AttackArea" to="." method="_on_attack_area_body_entered"]
 [connection signal="body_exited" from="Pivot/Swing/Sword/AttackArea" to="." method="_on_attack_area_body_exited"]

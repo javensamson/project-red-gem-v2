@@ -63,6 +63,7 @@ func take_damage(amount: int):
 	var knockback_direction = global_position.direction_to(player.global_position)
 	knockback_velocity = -knockback_direction * knockback_force
 	health.take_damage(amount)
+	health_bar.show()
 
 func _on_died():
 	var tween = create_tween()

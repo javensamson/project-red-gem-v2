@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c0g3nqhejl52q"]
 
 [ext_resource type="Texture2D" uid="uid://d174kbdk38gpc" path="res://sprites/effects/effects_16x16_x2.png" id="1_frr1d"]
+[ext_resource type="Script" uid="uid://djhs7r6bxpbeb" path="res://scenes/weapons/laser_pistol.gd" id="1_g48uv"]
 [ext_resource type="Texture2D" uid="uid://b6sbl7s7grky7" path="res://sprites/weapons/01_blaster_pistol.png" id="2_g48uv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j867o"]
@@ -72,6 +73,7 @@ animations = [{
 
 [node name="LaserPistol" type="Node2D" unique_id=1461957320]
 texture_filter = 1
+script = ExtResource("1_g48uv")
 
 [node name="Blast" type="AnimatedSprite2D" parent="." unique_id=324365086]
 position = Vector2(16, -3)
