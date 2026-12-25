@@ -14,19 +14,19 @@ offset_bottom = -25.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="PanelContainer" parent="HUD" unique_id=1543670328]
+[node name="ScorePanel" type="PanelContainer" parent="HUD" unique_id=1543670328]
 layout_mode = 0
 offset_right = 78.0
 offset_bottom = 38.0
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD/Panel" unique_id=1592187850]
+[node name="MarginContainer" type="MarginContainer" parent="HUD/ScorePanel" unique_id=1592187850]
 layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 2
 
-[node name="Score" type="Label" parent="HUD/Panel/MarginContainer" unique_id=343847753]
+[node name="Score" type="Label" parent="HUD/ScorePanel/MarginContainer" unique_id=343847753]
 layout_mode = 2
 text = "Score: 0"
 
@@ -36,9 +36,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -225.00024
-offset_right = 224.99976
-offset_bottom = 47.0
+offset_left = 179.99976
+offset_top = -10.0
+offset_right = 629.99976
+offset_bottom = 131.0
 grow_horizontal = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="HUD/ObjectivePanel" unique_id=1397507216]
@@ -65,3 +66,14 @@ text = "Find this then abc. Description.
 - Key 1/2
 - Find this"
 autowrap_mode = 3
+
+[node name="TaskProgressLabel" type="Label" parent="HUD/ObjectivePanel/MarginContainer/VBoxContainer" unique_id=831844212]
+layout_mode = 2
+
+[node name="NotificationPanel" type="PanelContainer" parent="HUD" unique_id=1346151135]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NotificationLabel" type="Label" parent="HUD/NotificationPanel" unique_id=108650758]
+layout_mode = 2
