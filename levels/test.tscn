@@ -37,6 +37,18 @@ texture = ExtResource("3_ny0t1")
 [node name="GlowyAlien" parent="." unique_id=506719437 instance=ExtResource("4_r4e4k")]
 position = Vector2(467, 180)
 
+[node name="GlowyAlien2" parent="." unique_id=1476792858 instance=ExtResource("4_r4e4k")]
+position = Vector2(472, 377)
+
+[node name="GlowyAlien3" parent="." unique_id=974011574 instance=ExtResource("4_r4e4k")]
+position = Vector2(292, 98)
+
+[node name="GlowyAlien4" parent="." unique_id=1983102942 instance=ExtResource("4_r4e4k")]
+position = Vector2(104, 98)
+
+[node name="GlowyAlien5" parent="." unique_id=806101437 instance=ExtResource("4_r4e4k")]
+position = Vector2(187, 357)
+
 [node name="Projectile" parent="." unique_id=91182887 instance=ExtResource("6_6g8e2")]
 position = Vector2(330, 371)
 
