@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dfkct74n3rkrc"]
+
+[ext_resource type="Texture2D" uid="uid://bshq54hahsvsx" path="res://sprites/2d_light.webp" id="1_q55sl"]
+[ext_resource type="Script" uid="uid://boun7k2p44pfw" path="res://scenes/lights/light_pulse.gd" id="2_mg38j"]
+
+[node name="EmergencyLight" type="PointLight2D" unique_id=1133397272]
+color = Color(1, 0, 0, 1)
+shadow_enabled = true
+texture = ExtResource("1_q55sl")
+script = ExtResource("2_mg38j")
+min_energy = 0.13
