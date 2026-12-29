@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dri1o45f3riti" path="res://scenes/characters/glowy_alien.gd" id="1_543gv"]
 [ext_resource type="Texture2D" uid="uid://xeymrit18jdb" path="res://sprites/characters/glowy.png" id="2_qwd3n"]
+[ext_resource type="PackedScene" uid="uid://wax0d1alnex" path="res://scenes/ui/health_bar.tscn" id="3_ph2yb"]
 [ext_resource type="Script" uid="uid://dt3tkijbmyqqa" path="res://scripts/health_component.gd" id="3_w5lni"]
 [ext_resource type="AudioStream" uid="uid://b5s751ua06h8d" path="res://sounds/effects/alien-beam.mp3" id="4_nfpeu"]
 
@@ -88,23 +89,6 @@ animations = [{
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0cnue"]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qwd3n"]
-light_mode = 1
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w5lni"]
-bg_color = Color(0.5477186, 8.4228816e-07, 4.3317675e-07, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ttpv"]
-bg_color = Color(0.22262317, 0.7176034, 0, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_ce72v"]
 radius = 95.02105
 
@@ -121,16 +105,7 @@ frame_progress = 0.93311185
 position = Vector2(0, 12)
 shape = SubResource("CircleShape2D_0cnue")
 
-[node name="HealthBar" type="ProgressBar" parent="." unique_id=158959103]
-material = SubResource("CanvasItemMaterial_qwd3n")
-offset_left = -18.0
-offset_top = -30.0
-offset_right = 17.0
-offset_bottom = -25.0
-theme_override_styles/background = SubResource("StyleBoxFlat_w5lni")
-theme_override_styles/fill = SubResource("StyleBoxFlat_0ttpv")
-value = 18.32
-show_percentage = false
+[node name="HealthBar" parent="." unique_id=1917637096 instance=ExtResource("3_ph2yb")]
 
 [node name="HealthComponent" type="Node" parent="." unique_id=114413037]
 script = ExtResource("3_w5lni")
