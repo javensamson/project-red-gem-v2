@@ -15,6 +15,7 @@ var player : CharacterBody2D
 var idle = false
 var in_attack_range = false
 var can_shoot = true
+var is_attacking = false
 var is_knocked_back = false
 
 func _ready() -> void:
@@ -46,12 +47,16 @@ func follow(target):
 	
 func _physics_process(delta):
 	if player:
-		if not idle:
+		if not idle and not is_attacking and not is_knocked_back:
 			follow(player)
 		else:
 			velocity = Vector2.ZERO
 		velocity += knockback_velocity
 		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, knockback_friction * delta)
+		
+		if in_attack_range and not is_attacking:
+			is_attacking = true
+			attack()
 		
 		move_and_slide()
 		update_animation()	
@@ -66,7 +71,7 @@ func take_damage(amount: int):
 
 func _on_died():
 	var tween = create_tween()
-	#Global.add_points(10)
+	ScoreManager.add_points(10)
 	tween.tween_property(self, "scale", Vector2(1.3, 1.3), 0.15)
 	tween.tween_property(self, "scale", Vector2(0.0, 0.0), 0.2)
 
@@ -78,7 +83,7 @@ func _on_health_changed(current_health: int, max_health: int):
 	health_bar.value = current_health
 
 func update_animation():
-	if not is_knocked_back:
+	if not is_knocked_back and not is_attacking:
 		if abs(velocity.x) < 1.0:
 			animated_sprite.play("idle")
 		elif velocity.x < 0:
@@ -97,9 +102,19 @@ func _on_attack_area_body_entered(body: Node2D) -> void:
 func _on_attack_area_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		in_attack_range = false
+		is_attacking = false
 		health_bar.hide()
 
+
+func attack():
+	is_attacking = true
+	print("ATTAC")
+	animated_sprite.play("attack")
 
 func _on_xeno_animation_finished() -> void:
 	if animated_sprite.animation == "knockback":
 		is_knocked_back = false
+	if animated_sprite.animation == "attack":
+		if in_attack_range:
+			player.take_damage(5)
+		is_attacking = false

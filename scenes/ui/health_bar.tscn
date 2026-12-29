@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://wax0d1alnex"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qwd3n"]
+light_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w5lni"]
+bg_color = Color(0.5477186, 8.4228816e-07, 4.3317675e-07, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ttpv"]
+bg_color = Color(0.22262317, 0.7176034, 0, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="HealthBar" type="ProgressBar" unique_id=1917637096]
+material = SubResource("CanvasItemMaterial_qwd3n")
+offset_left = -18.0
+offset_top = -30.0
+offset_right = 17.0
+offset_bottom = -25.0
+theme_override_styles/background = SubResource("StyleBoxFlat_w5lni")
+theme_override_styles/fill = SubResource("StyleBoxFlat_0ttpv")
+value = 18.32
+show_percentage = false

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bfjv3eyrutk0m" path="res://sprites/characters/xeno/xeno-grunt-run.png" id="3_e7ek2"]
 [ext_resource type="Texture2D" uid="uid://ct7jiv2cx8ait" path="res://sprites/characters/xeno/xeno-grunt-knockback.png" id="4_pa5hb"]
 [ext_resource type="Script" uid="uid://dt3tkijbmyqqa" path="res://scripts/health_component.gd" id="5_e7ek2"]
+[ext_resource type="PackedScene" uid="uid://wax0d1alnex" path="res://scenes/ui/health_bar.tscn" id="7_m6bny"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pa5hb"]
 atlas = ExtResource("1_5jijq")
@@ -102,8 +103,14 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6y3cl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ak28x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mxk5d")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack",
 "speed": 11.0
 }, {
@@ -159,23 +166,6 @@ animations = [{
 "speed": 8.0
 }]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qwd3n"]
-light_mode = 1
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w5lni"]
-bg_color = Color(0.5477186, 8.4228816e-07, 4.3317675e-07, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ttpv"]
-bg_color = Color(0.22262317, 0.7176034, 0, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e7ek2"]
 size = Vector2(42, 20)
 
@@ -189,22 +179,11 @@ script = ExtResource("1_gjywh")
 [node name="Xeno" type="AnimatedSprite2D" parent="." unique_id=1645477569]
 scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_r0hh7")
-animation = &"knockback"
+animation = &"attack"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1489540939]
 script = ExtResource("5_e7ek2")
 metadata/_custom_type_script = "uid://dt3tkijbmyqqa"
-
-[node name="HealthBar" type="ProgressBar" parent="." unique_id=1803513306]
-material = SubResource("CanvasItemMaterial_qwd3n")
-offset_left = -17.0
-offset_top = -16.0
-offset_right = 18.0
-offset_bottom = -11.0
-theme_override_styles/background = SubResource("StyleBoxFlat_w5lni")
-theme_override_styles/fill = SubResource("StyleBoxFlat_0ttpv")
-value = 18.32
-show_percentage = false
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1788810084]
 target_desired_distance = 35.0
@@ -221,4 +200,12 @@ shape = SubResource("RectangleShape2D_e7ek2")
 position = Vector2(-1, 14)
 shape = SubResource("CircleShape2D_pa5hb")
 
+[node name="HealthBar" parent="." unique_id=1917637096 instance=ExtResource("7_m6bny")]
+offset_left = -17.0
+offset_top = -14.0
+offset_right = 18.0
+offset_bottom = -9.0
+
 [connection signal="animation_finished" from="Xeno" to="." method="_on_xeno_animation_finished"]
+[connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]
+[connection signal="body_exited" from="AttackArea" to="." method="_on_attack_area_body_exited"]
