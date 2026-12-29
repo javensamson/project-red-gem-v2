@@ -144,6 +144,17 @@ z_index = 5
 texture_filter = 1
 script = ExtResource("1_tum32")
 
+[node name="RangedWeapon" type="Node2D" parent="." unique_id=65098826]
+
+[node name="LaserPistol" parent="RangedWeapon" unique_id=1461957320 instance=ExtResource("5_6eyoc")]
+position = Vector2(27, 0)
+
+[node name="Line2D" type="Line2D" parent="RangedWeapon/LaserPistol" unique_id=2086709405]
+position = Vector2(-1, 43)
+points = PackedVector2Array(8, -43, 164, -43)
+width = 1.0
+default_color = Color(0.29803923, 1, 0.41960785, 1)
+
 [node name="Pivot" type="Node2D" parent="." unique_id=934615098]
 
 [node name="Swing" type="Node2D" parent="Pivot" unique_id=886109586]
@@ -193,17 +204,6 @@ theme_override_styles/background = SubResource("StyleBoxFlat_0vjlc")
 theme_override_styles/fill = SubResource("StyleBoxFlat_bnvp8")
 value = 18.32
 show_percentage = false
-
-[node name="weapon" type="Node2D" parent="." unique_id=65098826]
-
-[node name="LaserPistol" parent="weapon" unique_id=1461957320 instance=ExtResource("5_6eyoc")]
-position = Vector2(27, 0)
-
-[node name="Line2D" type="Line2D" parent="weapon/LaserPistol" unique_id=2086709405]
-position = Vector2(-1, 43)
-points = PackedVector2Array(8, -43, 164, -43)
-width = 1.0
-default_color = Color(0.29803923, 1, 0.41960785, 1)
 
 [connection signal="body_entered" from="Pivot/Swing/Sword/AttackArea" to="." method="_on_attack_area_body_entered"]
 [connection signal="body_exited" from="Pivot/Swing/Sword/AttackArea" to="." method="_on_attack_area_body_exited"]

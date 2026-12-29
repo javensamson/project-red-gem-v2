@@ -4,7 +4,7 @@ extends Node2D
 const BULLET = preload("uid://df5xmnfnsnhvo")
 
 func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("attack"):
+	if Input.is_action_just_pressed("attack") and Input.is_action_pressed("aim"):
 		shoot()
 
 func shoot():

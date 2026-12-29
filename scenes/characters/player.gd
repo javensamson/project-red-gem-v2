@@ -12,7 +12,7 @@ extends CharacterBody2D
 @onready var swing: Node2D = $Pivot/Swing
 @onready var sword: Sprite2D = $Pivot/Swing/Sword
 @onready var attack_area: Area2D = $Pivot/Swing/Sword/AttackArea
-@onready var weapon: Node2D = $weapon
+@onready var weapon: Node2D = $RangedWeapon
 var aiming : bool = false
 
 var attacking = false

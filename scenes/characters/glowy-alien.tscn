@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bmfarogbqch1t"]
 
-[ext_resource type="Script" uid="uid://dri1o45f3riti" path="res://scripts/glowy_alien.gd" id="1_543gv"]
+[ext_resource type="Script" uid="uid://dri1o45f3riti" path="res://scenes/characters/glowy_alien.gd" id="1_543gv"]
 [ext_resource type="Texture2D" uid="uid://xeymrit18jdb" path="res://sprites/characters/glowy.png" id="2_qwd3n"]
 [ext_resource type="Script" uid="uid://dt3tkijbmyqqa" path="res://scripts/health_component.gd" id="3_w5lni"]
 [ext_resource type="AudioStream" uid="uid://b5s751ua06h8d" path="res://sounds/effects/alien-beam.mp3" id="4_nfpeu"]
