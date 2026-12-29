@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://pr4enaor51sb"]
 
+[ext_resource type="Script" uid="uid://665s1nxfs874" path="res://scenes/ui/global_ui.gd" id="1_jmi3n"]
+
 [node name="GlobalUi" type="CanvasLayer" unique_id=1830086383]
+script = ExtResource("1_jmi3n")
+
+[node name="Timer" type="Timer" parent="." unique_id=515919493]
 
 [node name="HUD" type="Control" parent="." unique_id=1900880389]
 layout_mode = 3
@@ -15,9 +20,13 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ScorePanel" type="PanelContainer" parent="HUD" unique_id=1543670328]
-layout_mode = 0
-offset_right = 78.0
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -78.0
 offset_bottom = 38.0
+grow_horizontal = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="HUD/ScorePanel" unique_id=1592187850]
 layout_mode = 2
@@ -33,14 +42,8 @@ text = "Score: 0"
 [node name="ObjectivePanel" type="PanelContainer" parent="HUD" unique_id=194093589]
 custom_minimum_size = Vector2(450, 0)
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 179.99976
-offset_top = -10.0
-offset_right = 629.99976
-offset_bottom = 131.0
-grow_horizontal = 2
+offset_right = 450.0
+offset_bottom = 141.0
 
 [node name="MarginContainer" type="MarginContainer" parent="HUD/ObjectivePanel" unique_id=1397507216]
 layout_mode = 2
@@ -56,7 +59,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_colors/font_color = Color(0.9647059, 0.62352943, 0, 1)
-text = "Find the key"
+text = "Objectives"
 horizontal_alignment = 1
 
 [node name="ObjectivesLabel" type="Label" parent="HUD/ObjectivePanel/MarginContainer/VBoxContainer" unique_id=1629849760]
@@ -67,13 +70,35 @@ text = "Find this then abc. Description.
 - Find this"
 autowrap_mode = 3
 
-[node name="TaskProgressLabel" type="Label" parent="HUD/ObjectivePanel/MarginContainer/VBoxContainer" unique_id=831844212]
-layout_mode = 2
-
 [node name="NotificationPanel" type="PanelContainer" parent="HUD" unique_id=1346151135]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -269.0
+offset_top = -113.0
+offset_right = 269.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 0
 
-[node name="NotificationLabel" type="Label" parent="HUD/NotificationPanel" unique_id=108650758]
+[node name="ProgressBar" type="ProgressBar" parent="HUD/NotificationPanel" unique_id=168436427]
 layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/NotificationPanel" unique_id=1035038334]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="NotificationLabel" type="Label" parent="HUD/NotificationPanel/MarginContainer" unique_id=108650758]
+layout_mode = 2
+text = "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+autowrap_mode = 3
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
