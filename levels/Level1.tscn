@@ -6,6 +6,10 @@
 [ext_resource type="Script" uid="uid://dop6pqj00o674" path="res://scripts/emergency_system.gd" id="3_cr8f5"]
 [ext_resource type="PackedScene" uid="uid://bkn3q84g6m28" path="res://scenes/characters/player.tscn" id="4_2j4y6"]
 [ext_resource type="AudioStream" uid="uid://bmr0o62vosew5" path="res://sounds/effects/security-alarm.mp3" id="5_gqfrg"]
+[ext_resource type="Script" uid="uid://bj4rctm1l24du" path="res://scripts/power_terminal.gd" id="7_gqfrg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dkril"]
+size = Vector2(31.5, 37)
 
 [node name="Level1" type="Node2D" unique_id=1787457036]
 
@@ -28,7 +32,7 @@ tile_set = ExtResource("1_b84ys")
 [node name="SafeRoomLight" type="PointLight2D" parent="." unique_id=1439104835]
 position = Vector2(2108, 303)
 scale = Vector2(2.9531248, 3.1015623)
-color = Color(0.58320165, 1, 0.54974926, 1)
+color = Color(0.58431375, 1, 0.54901963, 1)
 shadow_enabled = true
 texture = ExtResource("2_ohbkr")
 
@@ -70,7 +74,7 @@ autoplay = true
 [node name="Pulser" type="Timer" parent="EmergencySystem" unique_id=2060208897]
 
 [node name="LightSwitchGlow" type="PointLight2D" parent="." unique_id=1477326123]
-position = Vector2(602.00006, 1036)
+position = Vector2(783.00006, 987)
 scale = Vector2(0.3203125, 0.3046875)
 texture = ExtResource("2_ohbkr")
 
@@ -79,3 +83,16 @@ position = Vector2(273, 272)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1511426994]
 position = Vector2(10, -7)
+
+[node name="PowerTerminal" type="Area2D" parent="." unique_id=1310858749 node_paths=PackedStringArray("emergency_sys", "canvas_modulate")]
+position = Vector2(658, 1039)
+script = ExtResource("7_gqfrg")
+emergency_sys = NodePath("../EmergencySystem")
+canvas_modulate = NodePath("../CanvasModulate")
+
+[node name="Sprite2D" type="Sprite2D" parent="PowerTerminal" unique_id=1593411015]
+position = Vector2(0, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PowerTerminal" unique_id=1587271290]
+position = Vector2(4.25, 5.5)
+shape = SubResource("RectangleShape2D_dkril")
