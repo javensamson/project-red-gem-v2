@@ -3,7 +3,9 @@
 [ext_resource type="TileSet" uid="uid://3thy1s80c324" path="res://tilesets/ship_tileset.tres" id="1_b84ys"]
 [ext_resource type="PackedScene" uid="uid://dfkct74n3rkrc" path="res://scenes/lights/emergency_light.tscn" id="2_32mhh"]
 [ext_resource type="Texture2D" uid="uid://bshq54hahsvsx" path="res://sprites/2d_light.webp" id="2_ohbkr"]
+[ext_resource type="Script" uid="uid://dop6pqj00o674" path="res://scripts/emergency_system.gd" id="3_cr8f5"]
 [ext_resource type="PackedScene" uid="uid://bkn3q84g6m28" path="res://scenes/characters/player.tscn" id="4_2j4y6"]
+[ext_resource type="AudioStream" uid="uid://bmr0o62vosew5" path="res://sounds/effects/security-alarm.mp3" id="5_gqfrg"]
 
 [node name="Level1" type="Node2D" unique_id=1787457036]
 
@@ -30,31 +32,42 @@ color = Color(0.58320165, 1, 0.54974926, 1)
 shadow_enabled = true
 texture = ExtResource("2_ohbkr")
 
-[node name="EmergencyLights" type="Node2D" parent="." unique_id=1979964257]
+[node name="EmergencySystem" type="Node2D" parent="." unique_id=976647912]
+script = ExtResource("3_cr8f5")
 
-[node name="LobbyEmergencyLight" parent="EmergencyLights" unique_id=1133397272 instance=ExtResource("2_32mhh")]
+[node name="EmergencyLights" type="Node2D" parent="EmergencySystem" unique_id=1979964257]
+
+[node name="LobbyEmergencyLight" parent="EmergencySystem/EmergencyLights" unique_id=1133397272 instance=ExtResource("2_32mhh")]
 position = Vector2(1597, 660.00006)
 scale = Vector2(5.463378, 6.2172236)
 
-[node name="ControlEmergencyLight2" parent="EmergencyLights" unique_id=1826830225 instance=ExtResource("2_32mhh")]
+[node name="ControlEmergencyLight2" parent="EmergencySystem/EmergencyLights" unique_id=1826830225 instance=ExtResource("2_32mhh")]
 position = Vector2(803, 1171.0001)
 scale = Vector2(3.1132813, 2.078125)
 
-[node name="MedRoomEmergencyLight1" parent="EmergencyLights" unique_id=1752136661 instance=ExtResource("2_32mhh")]
+[node name="MedRoomEmergencyLight1" parent="EmergencySystem/EmergencyLights" unique_id=1752136661 instance=ExtResource("2_32mhh")]
 position = Vector2(667, 319.99997)
 scale = Vector2(3.1230469, 2.3554688)
 
-[node name="MedRoomEmergencyLight2" parent="EmergencyLights" unique_id=1959829376 instance=ExtResource("2_32mhh")]
+[node name="MedRoomEmergencyLight2" parent="EmergencySystem/EmergencyLights" unique_id=1959829376 instance=ExtResource("2_32mhh")]
 position = Vector2(185, 298.00003)
 scale = Vector2(2.1083987, 2.0957031)
 
-[node name="HallWayEmergencyLight" parent="EmergencyLights" unique_id=1346725274 instance=ExtResource("2_32mhh")]
+[node name="HallWayEmergencyLight" parent="EmergencySystem/EmergencyLights" unique_id=1346725274 instance=ExtResource("2_32mhh")]
 position = Vector2(274, 795)
 scale = Vector2(2.1083987, 2.0957031)
 
-[node name="ControlEmergencyLight1" parent="EmergencyLights" unique_id=852988824 instance=ExtResource("2_32mhh")]
+[node name="ControlEmergencyLight1" parent="EmergencySystem/EmergencyLights" unique_id=852988824 instance=ExtResource("2_32mhh")]
 position = Vector2(257.99997, 1153)
 scale = Vector2(2.1083987, 2.0957031)
+
+[node name="Alarm" type="AudioStreamPlayer2D" parent="EmergencySystem" unique_id=2133681890]
+position = Vector2(777, 1006)
+stream = ExtResource("5_gqfrg")
+volume_db = -10.0
+autoplay = true
+
+[node name="Pulser" type="Timer" parent="EmergencySystem" unique_id=2060208897]
 
 [node name="LightSwitchGlow" type="PointLight2D" parent="." unique_id=1477326123]
 position = Vector2(602.00006, 1036)
