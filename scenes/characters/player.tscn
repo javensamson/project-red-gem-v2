@@ -164,7 +164,7 @@ texture_filter = 2
 material = SubResource("CanvasItemMaterial_ih1i6")
 position = Vector2(-1, 43)
 points = PackedVector2Array(8, -43, 500, -43)
-width = 1.5
+width = 1.0
 default_color = Color(0.29803923, 1, 0.41960785, 1)
 antialiased = true
 
