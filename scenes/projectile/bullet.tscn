@@ -2,17 +2,22 @@
 
 [ext_resource type="Texture2D" uid="uid://d174kbdk38gpc" path="res://sprites/effects/effects_16x16_x2.png" id="1_qccy3"]
 [ext_resource type="Script" uid="uid://bcdwt35nw5tqu" path="res://scenes/projectile/bullet.gd" id="1_siy71"]
+[ext_resource type="Texture2D" uid="uid://bshq54hahsvsx" path="res://sprites/2d_light.webp" id="3_ih1i6"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_eojnx"]
+light_mode = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_siy71"]
-size = Vector2(16, 6)
+size = Vector2(20, 6)
 
 [node name="Bullet" type="Area2D" unique_id=1587167234]
 texture_filter = 1
 script = ExtResource("1_siy71")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1974683963]
+material = SubResource("CanvasItemMaterial_eojnx")
 rotation = 1.5707964
-scale = Vector2(0.55, 0.55)
+scale = Vector2(0.67, 0.67)
 texture = ExtResource("1_qccy3")
 region_enabled = true
 region_rect = Rect2(72, 32, 16, 32)
@@ -21,5 +26,11 @@ region_rect = Rect2(72, 32, 16, 32)
 shape = SubResource("RectangleShape2D_siy71")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=665677569]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2038724839]
+scale = Vector2(0.1875, 0.17187499)
+color = Color(0.2509804, 0.9411765, 0.9882353, 1)
+energy = 0.6
+texture = ExtResource("3_ih1i6")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

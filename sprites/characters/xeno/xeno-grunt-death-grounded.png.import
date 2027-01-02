@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cywuqstbvcqd"
-path="res://.godot/imported/xeno-grunt-attack-1.png-d11882c221a56f1d9f8045677058b835.ctex"
+uid="uid://ct8ytpexar2vy"
+path="res://.godot/imported/xeno-grunt-death-grounded.png-31d3a29368e45be4d3fe17e853f11610.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/characters/xeno/xeno-grunt-attack-1.png"
-dest_files=["res://.godot/imported/xeno-grunt-attack-1.png-d11882c221a56f1d9f8045677058b835.ctex"]
+source_file="res://sprites/characters/xeno/xeno-grunt-death-grounded.png"
+dest_files=["res://.godot/imported/xeno-grunt-death-grounded.png-31d3a29368e45be4d3fe17e853f11610.ctex"]
 
 [params]
 
