@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ct1kvtracpy4p"]
+
+[ext_resource type="Script" uid="uid://umkrud2014ge" path="res://scenes/projectile/bullet_impact.gd" id="1_r0ltm"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4cpvq"]
+light_mode = 1
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ih1i6"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.41
+spread = 180.0
+initial_velocity_min = 135.73
+initial_velocity_max = 135.73
+gravity = Vector3(0, 0, 0)
+scale_min = 1.5
+scale_max = 2.0
+color = Color(0, 1, 1, 1)
+
+[node name="BulletImpact" type="GPUParticles2D" unique_id=983450218]
+material = SubResource("CanvasItemMaterial_4cpvq")
+amount = 10
+lifetime = 0.29000000000000004
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_ih1i6")
+script = ExtResource("1_r0ltm")
