@@ -20,7 +20,7 @@ func _input(event: InputEvent) -> void:
 
 func shoot():
 	shoot_sound.play()
-	blast.play("default")
+	blast.play("shoot")
 	muzzle_flash.enabled = true
 	await get_tree().create_timer(0.05).timeout
 	muzzle_flash.enabled = false

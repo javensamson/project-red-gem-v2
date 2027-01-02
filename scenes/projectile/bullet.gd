@@ -9,7 +9,7 @@ func _process(delta):
 
 func _on_body_entered(body):
 	if body.is_in_group("enemies"):
-		body.take_damage(20)
+		body.take_damage(70)
 	queue_free()
 	# impact effect
 	var instance = BULLET_IMPACT.instantiate() 

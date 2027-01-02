@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://db8vys8r5xl5e" path="res://sounds/effects/pistol-shoot.mp3" id="3_eojnx"]
 [ext_resource type="AudioStream" uid="uid://dswemh7wnj6ed" path="res://sounds/effects/sword.mp3" id="3_erpy8"]
 [ext_resource type="Texture2D" uid="uid://bshq54hahsvsx" path="res://sprites/2d_light.webp" id="4_kqtwu"]
+[ext_resource type="PackedScene" uid="uid://cqp44nkhufwq8" path="res://scenes/lights/flashlight.tscn" id="4_qgnko"]
 [ext_resource type="PackedScene" uid="uid://c0g3nqhejl52q" path="res://scenes/weapons/laser_pistol.tscn" id="5_6eyoc"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ih1i6"]
@@ -159,11 +160,18 @@ volume_db = -10.4
 pitch_scale = 1.1
 
 [node name="Laser" type="Line2D" parent="RangedWeapon/LaserPistol" unique_id=2086709405]
+texture_filter = 2
 material = SubResource("CanvasItemMaterial_ih1i6")
 position = Vector2(-1, 43)
-points = PackedVector2Array(8, -43, 164, -43)
-width = 1.0
+points = PackedVector2Array(8, -43, 500, -43)
+width = 1.5
 default_color = Color(0.29803923, 1, 0.41960785, 1)
+antialiased = true
+
+[node name="Flashlight" parent="RangedWeapon" unique_id=1910584315 instance=ExtResource("4_qgnko")]
+position = Vector2(72, -1.66893e-06)
+scale = Vector2(6.0287395, 6.0287395)
+energy = 0.35
 
 [node name="Pivot" type="Node2D" parent="." unique_id=934615098]
 
@@ -201,12 +209,6 @@ frame_progress = 0.7886415
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=312236378]
 shape = SubResource("CircleShape2D_1mg7i")
 
-[node name="Lighting" type="PointLight2D" parent="." unique_id=708274309]
-position = Vector2(1.9073486e-06, -1)
-scale = Vector2(0.40625003, 0.390625)
-energy = 0.2
-texture = ExtResource("4_kqtwu")
-
 [node name="HealthComponent" type="Node" parent="." unique_id=1091324873]
 script = ExtResource("3_0vjlc")
 
@@ -220,6 +222,11 @@ theme_override_styles/background = SubResource("StyleBoxFlat_0vjlc")
 theme_override_styles/fill = SubResource("StyleBoxFlat_bnvp8")
 value = 18.32
 show_percentage = false
+
+[node name="Flashlight" type="PointLight2D" parent="." unique_id=536870177]
+energy = 0.5
+shadow_enabled = true
+texture = ExtResource("4_kqtwu")
 
 [connection signal="body_entered" from="Pivot/Swing/Sword/AttackArea" to="." method="_on_attack_area_body_entered"]
 [connection signal="body_exited" from="Pivot/Swing/Sword/AttackArea" to="." method="_on_attack_area_body_exited"]

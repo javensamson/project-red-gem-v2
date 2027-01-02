@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cqp44nkhufwq8"]
+
+[sub_resource type="Gradient" id="Gradient_dkril"]
+offsets = PackedFloat32Array(0.25, 0.6686047)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rpnd8"]
+gradient = SubResource("Gradient_dkril")
+fill = 1
+fill_from = Vector2(0, 1)
+metadata/_snap_enabled = true
+
+[node name="Flashlight" type="PointLight2D" unique_id=1910584315]
+rotation = 0.7853982
+energy = 0.5
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_rpnd8")
+offset = Vector2(27, -27)
