@@ -58,11 +58,9 @@ texture = ExtResource("2_g48uv")
 
 [node name="Blast" type="AnimatedSprite2D" parent="." unique_id=324365086]
 material = SubResource("CanvasItemMaterial_j867o")
-position = Vector2(20, -3)
-scale = Vector2(1, 0.87499994)
+position = Vector2(19, 1.1920929e-07)
+scale = Vector2(1.3749999, 0.87499994)
 sprite_frames = SubResource("SpriteFrames_kqtwu")
-frame = 4
-frame_progress = 1.0
 
 [node name="Energy" type="PointLight2D" parent="." unique_id=529392373]
 position = Vector2(9.5, -4.0000005)
