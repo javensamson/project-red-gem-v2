@@ -170,7 +170,7 @@ script = ExtResource("1_gjywh")
 [node name="Xeno" type="AnimatedSprite2D" parent="." unique_id=1645477569]
 scale = Vector2(1.775, 1.775)
 sprite_frames = SubResource("SpriteFrames_r0hh7")
-animation = &"knockback"
+animation = &"attack"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1489540939]
 script = ExtResource("5_e7ek2")

@@ -57,7 +57,7 @@ texture_filter = 1
 script = ExtResource("1_g48uv")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1650596214]
-light_mask = 3
+light_mask = 2
 scale = Vector2(0.65, 0.65)
 texture = ExtResource("2_g48uv")
 
@@ -80,3 +80,6 @@ scale = Vector2(0.37499997, 0.36718747)
 color = Color(0, 1, 1, 1)
 energy = 0.4
 texture = ExtResource("4_j867o")
+
+[node name="Timer" type="Timer" parent="." unique_id=864964422]
+one_shot = true
