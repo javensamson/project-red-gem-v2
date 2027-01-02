@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://cfincn84rugsr"]
+
+[ext_resource type="Texture2D" uid="uid://bnh7dhbl1fxmp" path="res://tilesets/level-1/layout/tilesStuff.png" id="1_fvqfd"]
+[ext_resource type="Script" uid="uid://bvvhpl44tnnjk" path="res://scenes/Doors/door.gd" id="1_so54m"]
+
+[sub_resource type="Animation" id="Animation_so54m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoorMask/UpperDoorSide:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -24)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DoorMask/LowerDoorSide:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, 19)]
+}
+
+[sub_resource type="Animation" id="Animation_15lq6"]
+resource_name = "open_door"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoorMask/UpperDoorSide:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -24), Vector2(0, -43), Vector2(0, -70)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DoorMask/LowerDoorSide:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-1, 19), Vector2(-1, 38), Vector2(-1, 60)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y75ou"]
+_data = {
+&"RESET": SubResource("Animation_so54m"),
+&"open_door": SubResource("Animation_15lq6")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lu6ug"]
+size = Vector2(26, 86)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_euqvf"]
+size = Vector2(38, 85)
+
+[node name="SideDoor" type="Node2D" unique_id=144355492]
+script = ExtResource("1_so54m")
+
+[node name="UpperDoorPanel" type="Sprite2D" parent="." unique_id=389215027]
+position = Vector2(0, -65)
+texture = ExtResource("1_fvqfd")
+region_enabled = true
+region_rect = Rect2(519, 224, 21, 37)
+
+[node name="LowerDoorPanel" type="Sprite2D" parent="." unique_id=2069847696]
+position = Vector2(0, 59)
+texture = ExtResource("1_fvqfd")
+region_enabled = true
+region_rect = Rect2(520, 358, 19, 39)
+
+[node name="DoorMask" type="Polygon2D" parent="." unique_id=1809665571]
+clip_children = 1
+polygon = PackedVector2Array(-8, -47, 7, -47, 6, 40, -8, 40)
+
+[node name="UpperDoorSide" type="Sprite2D" parent="DoorMask" unique_id=96311437]
+position = Vector2(0, -24)
+texture = ExtResource("1_fvqfd")
+region_enabled = true
+region_rect = Rect2(520, 267, 19, 45)
+
+[node name="LowerDoorSide" type="Sprite2D" parent="DoorMask" unique_id=667432356]
+position = Vector2(-1, 19)
+texture = ExtResource("1_fvqfd")
+region_enabled = true
+region_rect = Rect2(521, 312, 15, 40)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=368437941]
+libraries/ = SubResource("AnimationLibrary_y75ou")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=132806452]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1531898961]
+position = Vector2(-1, -4)
+shape = SubResource("RectangleShape2D_lu6ug")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1883846439]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1934311402]
+position = Vector2(-1, -3.5)
+shape = SubResource("RectangleShape2D_euqvf")
